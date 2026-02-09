@@ -4,27 +4,26 @@
 }
 
 body {
+    margin: 0;
     background: #f4f6f9;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    margin: 0;
 }
 
 .container {
     background: #ffffff;
     padding: 25px;
     width: 100%;
-    max-width: 420px;
+    max-width: 450px;
     border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
 h1 {
     text-align: center;
     margin-bottom: 20px;
-    color: #333;
 }
 
 .form-group {
@@ -33,20 +32,22 @@ h1 {
 
 label {
     display: block;
-    margin-bottom: 6px;
     font-weight: bold;
+    margin-bottom: 6px;
 }
 
-input,
-select {
+input, select {
     width: 100%;
     padding: 10px;
     font-size: 16px;
 }
 
+#customSourceBase {
+    margin-top: 8px;
+}
+
 .buttons {
     display: flex;
-    justify-content: space-between;
     gap: 10px;
 }
 
@@ -55,18 +56,18 @@ button {
     padding: 10px;
     font-size: 16px;
     border: none;
-    cursor: pointer;
     border-radius: 5px;
+    cursor: pointer;
 }
 
 #convertBtn {
-    background-color: #007bff;
-    color: white;
+    background: #007bff;
+    color: #ffffff;
 }
 
 #clearBtn {
-    background-color: #6c757d;
-    color: white;
+    background: #6c757d;
+    color: #ffffff;
 }
 
 button:hover {
@@ -75,8 +76,8 @@ button:hover {
 
 #errorMessage {
     color: red;
-    margin-top: 10px;
     text-align: center;
+    margin-top: 10px;
 }
 
 .output {
@@ -87,8 +88,8 @@ button:hover {
 }
 
 .output h2 {
-    margin-bottom: 10px;
     text-align: center;
+    margin-bottom: 10px;
 }
 
 .output p {
