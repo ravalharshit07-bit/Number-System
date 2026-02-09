@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number System Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+        <h1>Number System Converter</h1>
+
+        <form id="converterForm">
+            <div class="form-group">
+                <label for="numberInput">Enter Number</label>
+                <input type="text" id="numberInput" placeholder="Enter number here">
+            </div>
+
+            <div class="form-group">
+                <label for="numberType">Select Number System</label>
+                <select id="numberType">
+                    <option value="binary">Binary</option>
+                    <option value="decimal">Decimal</option>
+                    <option value="octal">Octal</option>
+                    <option value="hexadecimal">Hexadecimal</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+                <button type="button" id="convertBtn">Convert</button>
+                <button type="reset" id="clearBtn">Clear</button>
+            </div>
+        </form>
+
+        <p id="errorMessage"></p>
+
+        <section class="output">
+            <h2>Results</h2>
+            <p><strong>Binary:</strong> <span id="binaryResult">-</span></p>
+            <p><strong>Decimal:</strong> <span id="decimalResult">-</span></p>
+            <p><strong>Octal:</strong> <span id="octalResult">-</span></p>
+            <p><strong>Hexadecimal:</strong> <span id="hexResult">-</span></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
