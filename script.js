@@ -1,58 +1,52 @@
 const numberInput = document.getElementById("numberInput");
-const numberType = document.getElementById("numberType");
+const sourceBaseSelect = document.getElementById("sourceBase");
+const customSourceBase = document.getElementById("customSourceBase");
+const targetBaseInput = document.getElementById("targetBase");
 const convertBtn = document.getElementById("convertBtn");
 const errorMessage = document.getElementById("errorMessage");
 
+const convertedResult = document.getElementById("convertedResult");
 const binaryResult = document.getElementById("binaryResult");
 const decimalResult = document.getElementById("decimalResult");
 const octalResult = document.getElementById("octalResult");
 const hexResult = document.getElementById("hexResult");
 
+sourceBaseSelect.addEventListener("change", () => {
+    customSourceBase.disabled = sourceBaseSelect.value !== "custom";
+});
+
 convertBtn.addEventListener("click", () => {
     errorMessage.textContent = "";
 
     const value = numberInput.value.trim();
-    const type = numberType.value;
-
     if (value === "") {
         showError("Please enter a number.");
         return;
     }
 
-    let decimalValue;
+    let sourceBase = sourceBaseSelect.value === "custom"
+        ? Number(customSourceBase.value)
+        : Number(sourceBaseSelect.value);
 
-    if (type === "binary") {
-        if (!/^[01]+$/.test(value)) {
-            showError("Invalid binary number.");
-            return;
-        }
-        decimalValue = parseInt(value, 2);
+    const targetBase = Number(targetBaseInput.value);
+
+    if (isNaN(sourceBase) || sourceBase < 2 || sourceBase > 36) {
+        showError("Invalid source base.");
+        return;
     }
 
-    if (type === "decimal") {
-        if (!/^[0-9]+$/.test(value)) {
-            showError("Invalid decimal number.");
-            return;
-        }
-        decimalValue = parseInt(value, 10);
+    if (isNaN(targetBase) || targetBase < 2 || targetBase > 36) {
+        showError("Invalid target base.");
+        return;
     }
 
-    if (type === "octal") {
-        if (!/^[0-7]+$/.test(value)) {
-            showError("Invalid octal number.");
-            return;
-        }
-        decimalValue = parseInt(value, 8);
+    const decimalValue = parseInt(value, sourceBase);
+    if (isNaN(decimalValue)) {
+        showError("Invalid number for selected base.");
+        return;
     }
 
-    if (type === "hexadecimal") {
-        if (!/^[0-9a-fA-F]+$/.test(value)) {
-            showError("Invalid hexadecimal number.");
-            return;
-        }
-        decimalValue = parseInt(value, 16);
-    }
-
+    convertedResult.textContent = decimalValue.toString(targetBase).toUpperCase();
     binaryResult.textContent = decimalValue.toString(2);
     decimalResult.textContent = decimalValue.toString(10);
     octalResult.textContent = decimalValue.toString(8);
@@ -61,6 +55,7 @@ convertBtn.addEventListener("click", () => {
 
 function showError(message) {
     errorMessage.textContent = message;
+    convertedResult.textContent = "-";
     binaryResult.textContent = "-";
     decimalResult.textContent = "-";
     octalResult.textContent = "-";
